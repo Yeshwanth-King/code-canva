@@ -1,0 +1,73 @@
+// Supabase Postgres – use connection string from Supabase Dashboard > Settings > Database
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  client
+  manager
+}
+
+enum ExtraRequestStatus {
+  pending
+  paid
+}
+
+model Profile {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email     String   @unique
+  role      Role     @default(client)
+  agencyId  String?  @map("agency_id") @db.Uuid
+  clientId  String?  @map("client_id") @db.Uuid
+  client    Client?  @relation(fields: [clientId], references: [id])
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("profiles")
+}
+
+model Client {
+  id                String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name              String
+  planType          String         @map("plan_type")
+  monthlyPostLimit  Int            @map("monthly_post_limit")
+  monthlyPrice      Decimal        @map("monthly_price") @db.Decimal(10, 2)
+  profiles          Profile[]
+  serviceUsages     ServiceUsage[]
+  extraRequests     ExtraRequest[]
+  createdAt         DateTime       @default(now()) @map("created_at")
+  updatedAt         DateTime       @updatedAt @map("updated_at")
+
+  @@map("clients")
+}
+
+model ServiceUsage {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  clientId   String   @map("client_id") @db.Uuid
+  client     Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  month      String
+  postsUsed  Int      @map("posts_used")
+  hoursSpent Decimal @map("hours_spent") @db.Decimal(6, 2)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@map("service_usage")
+}
+
+model ExtraRequest {
+  id        String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  clientId  String            @map("client_id") @db.Uuid
+  client    Client            @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  type      String
+  cost      Decimal           @db.Decimal(10, 2)
+  status    ExtraRequestStatus @default(pending)
+  createdAt DateTime          @default(now()) @map("created_at")
+  updatedAt DateTime          @updatedAt @map("updated_at")
+
+  @@map("extra_requests")
+}

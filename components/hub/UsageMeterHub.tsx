@@ -17,23 +17,23 @@ export function UsageMeterHub({ name, used, limit, unit }: Props) {
   const barClass = isOver ? "usage-over" : isWarning ? "usage-warning" : "usage-safe";
 
   return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between text-sm">
-        <span className="font-medium text-zinc-900">{name}</span>
+    <div className="space-y-3">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-semibold text-zinc-700">{name}</span>
         <span
-          className={`font-semibold ${
-            isOver ? "text-red-600" : "text-zinc-500"
+          className={`text-lg font-bold ${
+            isOver ? "text-red-600" : isWarning ? "text-amber-600" : "text-zinc-900"
           }`}
         >
           {used}/{limit} {unit}
           {isOver && (
-            <span className="ml-1 text-xs">(+{overAmount} over)</span>
+            <span className="ml-2 text-sm font-normal text-red-600">(+{overAmount} over)</span>
           )}
         </span>
       </div>
-      <div className="usage-bar-track">
+      <div className="h-4 w-full overflow-hidden rounded-full bg-zinc-200 shadow-inner">
         <motion.div
-          className={`usage-bar-fill ${barClass}`}
+          className={`h-full ${barClass}`}
           initial={{ width: 0 }}
           animate={{ width: `${percentage}%` }}
           transition={{ duration: 0.8, ease: "easeOut" }}

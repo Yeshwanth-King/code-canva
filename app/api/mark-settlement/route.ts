@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     where: { id: user.id },
     include: { client: true },
   });
-  if (!profile?.clientId) {
+  if (!profile?.clientId || !profile.client) {
     return NextResponse.json({ error: "Not a client" }, { status: 403 });
   }
 

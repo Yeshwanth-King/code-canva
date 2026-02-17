@@ -35,28 +35,30 @@ export function StatCard({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.08 }}
-      className={`glass-card stat-glow rounded-lg p-5 ${
-        variant === "danger" ? "border-red-200" : ""
+      className={`modern-card p-6 ${
+        variant === "danger" ? "border-red-200 bg-gradient-to-br from-red-50/50 to-white" : ""
       }`}
     >
-      <div className="flex items-center gap-3 mb-3">
+      <div className="flex items-center gap-3 mb-4">
         <div
-          className={`w-9 h-9 rounded-lg flex items-center justify-center ${
-            variant === "danger" ? "bg-red-50 text-red-600" : "bg-zinc-900 text-amber-50"
+          className={`w-11 h-11 rounded-xl flex items-center justify-center shadow-sm ${
+            variant === "danger" 
+              ? "bg-gradient-to-br from-red-100 to-red-50 text-red-600" 
+              : "bg-gradient-to-br from-zinc-900 to-zinc-800 text-amber-50"
           }`}
         >
           <Icon className="w-5 h-5" />
         </div>
-        <span className="text-sm text-zinc-500">{label}</span>
+        <span className="text-sm font-medium text-zinc-600">{label}</span>
       </div>
       <p
-        className={`font-semibold text-2xl ${
+        className={`font-bold text-3xl mb-1 ${
           variant === "danger" ? "text-red-600" : "text-zinc-900"
         }`}
       >
         {value}
       </p>
-      {sub && <p className="text-xs text-zinc-500 mt-1">{sub}</p>}
+      {sub && <p className="text-xs text-zinc-500">{sub}</p>}
     </motion.div>
   );
 }

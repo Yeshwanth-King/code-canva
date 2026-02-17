@@ -21,7 +21,7 @@ export default async function HomePage() {
   }
 
   if (profile.role === "manager") {
-    redirect("/manager-dashboard");
+    redirect("/hub");
   }
   redirect("/client-dashboard");
 }

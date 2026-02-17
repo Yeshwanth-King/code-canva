@@ -28,23 +28,17 @@ export default async function HubPage() {
   const totalUnpaid = Number(getTotalUnpaidFromHub(clients)) || 0;
 
   return (
-    <div className="min-h-screen bg-zinc-50">
+    <div className="min-h-screen bg-gradient-to-br from-zinc-50 via-white to-zinc-50">
       <DashboardHeader title="Scope Guard" />
-      <div className="max-w-6xl mx-auto px-4 py-8">
-        <p className="mb-4 text-sm text-zinc-500">
-          <a href="/manager-dashboard" className="text-zinc-900 underline hover:no-underline">
-            Manager Dashboard
-          </a>{" "}
-          — table, chart, alerts.
-        </p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
-          <div className="flex items-center gap-3 mb-1">
-            <div className="w-10 h-10 rounded-xl bg-zinc-900 flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-amber-50" />
+          <div className="flex items-center gap-4 mb-2">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-zinc-900 to-zinc-800 flex items-center justify-center shadow-lg">
+              <TrendingUp className="w-7 h-7 text-amber-50" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-zinc-900">Scope Guard</h1>
-              <p className="text-sm text-zinc-500">Service Transparency Hub</p>
+              <h1 className="text-3xl font-bold text-zinc-900 mb-1">Scope Guard</h1>
+              <p className="text-zinc-500">Service Transparency Hub</p>
             </div>
           </div>
         </div>
@@ -89,7 +83,10 @@ export default async function HubPage() {
         )}
 
         <div className="mb-6">
-          <h2 className="text-lg font-semibold text-zinc-900 mb-4">All Clients</h2>
+          <div className="mb-6">
+            <h2 className="text-2xl font-bold text-zinc-900 mb-1">All Clients</h2>
+            <p className="text-sm text-zinc-500">Manage and monitor client service delivery</p>
+          </div>
           <HubClientList clients={clients} />
         </div>
       </div>

@@ -36,9 +36,9 @@ export default async function ClientDashboardPage() {
   // Client with no linked client: show message instead of redirecting to / (avoids redirect loop)
   if (!profile.client) {
     return (
-      <div className="min-h-screen bg-zinc-50">
+      <div className="min-h-screen bg-gradient-to-br from-zinc-50 via-white to-zinc-50">
         <DashboardHeader title="Client Dashboard" />
-        <main className="mx-auto max-w-4xl px-6 py-8">
+        <main className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8">
           <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 text-center">
             <p className="font-medium text-amber-900">No client assigned</p>
             <p className="mt-1 text-sm text-amber-800">
@@ -108,9 +108,9 @@ export default async function ClientDashboardPage() {
   });
 
   return (
-    <div className="min-h-screen bg-zinc-50">
+    <div className="min-h-screen bg-gradient-to-br from-zinc-50 via-white to-zinc-50">
       <DashboardHeader title="Client Dashboard" />
-      <main className="mx-auto max-w-4xl px-6 py-8">
+      <main className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8">
         <Suspense fallback={<div className="text-zinc-500">Loading…</div>}>
           <ClientDashboardClient
             postsUsed={postsUsed}

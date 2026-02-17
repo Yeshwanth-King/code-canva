@@ -34,22 +34,24 @@ export function ClientCard({ client, index }: Props) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05, duration: 0.4 }}
-      className={`group glass-card rounded-lg p-5 transition-all hover:shadow-md hover:-translate-y-0.5 ${
-        hasUnpaid ? "border-red-200 red-flag-pulse" : isOverServiced && !hasUnpaid ? "border-emerald-200" : hasIssue ? "border-red-200" : ""
+      className={`group modern-card p-6 transition-all ${
+        hasUnpaid ? "border-red-200 bg-gradient-to-br from-red-50/30 to-white red-flag-pulse" 
+        : isOverServiced && !hasUnpaid ? "border-emerald-200 bg-gradient-to-br from-emerald-50/30 to-white" 
+        : hasIssue ? "border-red-200" : ""
       }`}
     >
       <Link href={`/hub/client/${client.id}`} className="block">
-        <div className="flex items-start justify-between mb-4">
+        <div className="flex items-start justify-between mb-5">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-amber-50 font-bold text-sm">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-zinc-900 to-zinc-800 flex items-center justify-center text-amber-50 font-bold text-sm shadow-md">
               {client.avatar}
             </div>
             <div>
-              <h3 className="font-semibold text-zinc-900">{client.name}</h3>
+              <h3 className="font-bold text-zinc-900 text-lg">{client.name}</h3>
               <p className="text-sm text-zinc-500">{client.company}</p>
             </div>
           </div>
-          <span className={`rounded-md px-2 py-0.5 text-xs font-medium ${tierClass}`}>
+          <span className={`rounded-lg px-3 py-1 text-xs font-semibold ${tierClass}`}>
             {client.tier}
           </span>
         </div>
@@ -65,33 +67,33 @@ export function ClientCard({ client, index }: Props) {
         </div>
 
         {isOverServiced && hasUnpaid && (
-          <div className="text-sm bg-red-50 rounded-md px-3 py-2 mb-2">
-            <div className="flex items-center gap-2 text-red-600 font-medium">
+          <div className="text-sm bg-gradient-to-r from-red-50 to-orange-50 rounded-lg px-4 py-3 mb-3 border border-red-200">
+            <div className="flex items-center gap-2 text-red-700 font-semibold mb-1">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               Over-serviced: {overServicedHours}h (₹{unpaidValue.toLocaleString("en-IN")} unpaid)
             </div>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="text-xs text-zinc-600 leading-relaxed">
               Based on hours delivered beyond contract value — separate from post credits.
             </p>
           </div>
         )}
 
         {isOverServiced && !hasUnpaid && (
-          <div className="text-sm bg-emerald-50 rounded-md px-3 py-2 mb-2 border border-emerald-200">
-            <div className="flex items-center gap-2 text-emerald-700 font-medium">
+          <div className="text-sm bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg px-4 py-3 mb-3 border border-emerald-200">
+            <div className="flex items-center gap-2 text-emerald-700 font-semibold mb-1">
               <CheckCircle className="w-4 h-4 shrink-0" />
               Over-serviced: {overServicedHours}h — all settled
             </div>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="text-xs text-zinc-600 leading-relaxed">
               Hours beyond contract have been paid. Separate from post credits.
             </p>
           </div>
         )}
 
         {isOverLimit && !isOverServiced && (
-          <div className="flex items-center gap-2 text-sm text-red-600 bg-red-50 rounded-md px-3 py-2 mb-2">
+          <div className="flex items-center gap-2 text-sm text-red-700 bg-gradient-to-r from-red-50 to-orange-50 rounded-lg px-4 py-3 mb-3 border border-red-200">
             <AlertTriangle className="w-4 h-4 shrink-0" />
-            <span className="font-medium">
+            <span className="font-semibold">
               Over limit: {postsUsed - postsLimit} posts above quota
             </span>
           </div>

@@ -34,7 +34,7 @@ export async function GET(request: Request) {
     });
 
     const redirect =
-      role === "manager" ? "/manager-dashboard" : "/client-dashboard";
+      role === "manager" ? "/hub" : "/client-dashboard";
     return NextResponse.redirect(`${origin}${redirect}`);
   }
 

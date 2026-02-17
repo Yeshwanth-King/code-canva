@@ -5,7 +5,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 enum Role {
@@ -50,11 +49,15 @@ model ServiceUsage {
   id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   clientId   String   @map("client_id") @db.Uuid
   client     Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
-  month      String
-  postsUsed  Int      @map("posts_used")
-  hoursSpent Decimal @map("hours_spent") @db.Decimal(6, 2)
-  createdAt  DateTime @default(now()) @map("created_at")
-  updatedAt  DateTime @updatedAt @map("updated_at")
+  month                        String
+  postsUsed                    Int      @map("posts_used")
+  hoursSpent                   Decimal  @map("hours_spent") @db.Decimal(6, 2)
+  extraPostsPurchased          Int      @default(0) @map("extra_posts_purchased")
+  overServiceSettledAmount     Decimal  @default(0) @map("over_service_settled_amount") @db.Decimal(10, 2)
+  chargeRequestedAt            DateTime? @map("charge_requested_at")
+  chargeMessage                String?   @map("charge_message") @db.Text
+  createdAt                    DateTime @default(now()) @map("created_at")
+  updatedAt                    DateTime @updatedAt @map("updated_at")
 
   @@map("service_usage")
 }
